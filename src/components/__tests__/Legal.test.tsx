@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { CODE_VALID_FOR } from '../../account/codeStep'
-import { Privacy } from '../Legal'
+import { Impressum, Privacy } from '../Legal'
 
 type Lang = 'de' | 'en'
 
@@ -245,6 +245,18 @@ describe.each<[string, Lang]>([
   })
 
   it('P8: its date is the day the text was last changed', () => {
-    expect(words(policy(lang))).toContain({ de: 'Stand: 24. Dezember 2026', en: 'Last updated: 24 December 2026' }[lang])
+    expect(words(policy(lang))).toContain({ de: 'Stand: 31. Dezember 2026', en: 'Last updated: 31 December 2026' }[lang])
+  })
+})
+
+describe.each(['de', 'en'])('the Impressum in %s', (lang) => {
+  it('names the address and both ways to get in touch', () => {
+    const article = render(<Impressum />).container.querySelector(`article[lang="${lang}"]`)
+    expect(words(article?.querySelector('address'))).toMatch(
+      /^Benno Selig ?c\/o Online-Impressum 14786 ?Europaring 90 ?53757 Sankt Augustin/,
+    )
+    const links = [...(article?.querySelectorAll('a') ?? [])].map((link) => link.getAttribute('href'))
+    expect(links).toContain('mailto:gruv.app@pm.me')
+    expect(links).toContain('https://mein.online-impressum.de/gruv-app/#zweiterkontaktweg')
   })
 })

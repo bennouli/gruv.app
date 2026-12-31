@@ -5,14 +5,17 @@ import { AnalyticsChoice } from '../consent/AnalyticsConsent'
 /** The person responsible for the app, named in the Impressum and the privacy policy. */
 const OPERATOR = {
   name: 'Benno Selig',
-  street: 'Grazer Damm 113',
-  city: '12157 Berlin',
+  careOf: 'c/o Online-Impressum 14786',
+  street: 'Europaring 90',
+  city: '53757 Sankt Augustin',
   country: { de: 'Deutschland', en: 'Germany' },
-  email: 'bennouli@pm.me',
+  email: 'gruv.app@pm.me',
 }
 
 const DOMAIN = 'gruv.app'
-const LAST_UPDATED = { de: '24. Dezember 2026', en: '24 December 2026' }
+const CONTACT_FORM = 'https://mein.online-impressum.de/gruv-app/#zweiterkontaktweg'
+const MEDIA_AUTHORITY = 'https://medienanstalt-nrw.de'
+const LAST_UPDATED = { de: '31. Dezember 2026', en: '31 December 2026' }
 
 type Lang = keyof typeof LAST_UPDATED
 
@@ -28,7 +31,18 @@ export function Impressum() {
           <Section title="Kontakt">
             <p>
               E-Mail: <Email />
+              <br />
+              Zweiter Kontaktweg: <ExternalLink href={CONTACT_FORM}>Kontaktformular bei Online-Impressum</ExternalLink>
             </p>
+          </Section>
+          <Section title="Zuständige Aufsichtsbehörde">
+            <p>
+              Landesanstalt für Medien Nordrhein-Westfalen, Sitz: Deutschland,{' '}
+              <ExternalLink href={MEDIA_AUTHORITY}>medienanstalt-nrw.de</ExternalLink>
+            </p>
+          </Section>
+          <Section title="Umsatzsteuer">
+            <p>Kein Umsatzsteuerausweis aufgrund Anwendung der Kleinunternehmerregelung gemäß § 19 UStG.</p>
           </Section>
           <Section title="Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV">
             <Address lang="de" />
@@ -49,7 +63,18 @@ export function Impressum() {
           <Section title="Contact">
             <p>
               Email: <Email />
+              <br />
+              Second way to get in touch: <ExternalLink href={CONTACT_FORM}>contact form at Online-Impressum</ExternalLink>
             </p>
+          </Section>
+          <Section title="Supervisory authority">
+            <p>
+              Landesanstalt für Medien Nordrhein-Westfalen, based in Germany,{' '}
+              <ExternalLink href={MEDIA_AUTHORITY}>medienanstalt-nrw.de</ExternalLink>
+            </p>
+          </Section>
+          <Section title="VAT">
+            <p>No VAT is shown, under the small business rule of § 19 UStG.</p>
           </Section>
           <Section title="Responsible for the content according to § 18 (2) MStV">
             <Address lang="en" />
@@ -420,6 +445,8 @@ function Address({ lang }: { lang: Lang }) {
   return (
     <address className="not-italic">
       {OPERATOR.name}
+      <br />
+      {OPERATOR.careOf}
       <br />
       {OPERATOR.street}
       <br />
